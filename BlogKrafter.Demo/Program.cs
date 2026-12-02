@@ -79,6 +79,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseStaticFiles();
+app.UseBlogKrafter();
 app.MapStaticAssets();
 
 app.MapNetForgeAssets();

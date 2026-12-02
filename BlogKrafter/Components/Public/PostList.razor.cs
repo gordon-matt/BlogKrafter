@@ -77,5 +77,10 @@ public partial class PostList
             ? Urls.Category(CategorySlug, page)
             : Urls.Index(page, Search);
 
-    private static string PostCountText(int count) => count == 1 ? "1 post" : $"{count:N0} posts";
+    [Inject]
+    private IStringLocalizer L { get; set; } = default!;
+
+    private string PostCountText(int count) => count == 1
+        ? L[BlogKrafterStrings.Public.OnePost]
+        : L[BlogKrafterStrings.Public.ManyPosts, count];
 }

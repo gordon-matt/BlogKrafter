@@ -54,17 +54,17 @@ public sealed class BlogCategoryService(
         string name = request.Name?.Trim() ?? string.Empty;
         if (name.Length == 0)
         {
-            errors.Add(new ValidationError(nameof(request.Name), "Give the category a name."));
+            errors.Add(new ValidationError(nameof(request.Name), BlogKrafterText.Get(BlogKrafterStrings.Errors.NeedCategoryName)));
         }
         else if (name.Length > Constants.MaxLengths.CategoryName)
         {
-            errors.Add(new ValidationError(nameof(request.Name), $"Names can be at most {Constants.MaxLengths.CategoryName} characters."));
+            errors.Add(new ValidationError(nameof(request.Name), BlogKrafterText.Get(BlogKrafterStrings.Errors.NameTooLong, Constants.MaxLengths.CategoryName)));
         }
 
         string slug = Slugs.Generate(string.IsNullOrWhiteSpace(request.Slug) ? name : request.Slug);
         if (name.Length > 0 && slug.Length == 0)
         {
-            errors.Add(new ValidationError(nameof(request.Slug), "Use letters or numbers in the address."));
+            errors.Add(new ValidationError(nameof(request.Slug), BlogKrafterText.Get(BlogKrafterStrings.Errors.AddressLetters)));
         }
 
         string? description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
@@ -72,7 +72,7 @@ public sealed class BlogCategoryService(
         {
             errors.Add(new ValidationError(
                 nameof(request.Description),
-                $"Descriptions can be at most {Constants.MaxLengths.CategoryDescription} characters."));
+                BlogKrafterText.Get(BlogKrafterStrings.Errors.TooLong, BlogKrafterText.Get(BlogKrafterStrings.Errors.Descriptions), Constants.MaxLengths.CategoryDescription)));
         }
 
         if (errors.Count > 0)
@@ -85,7 +85,7 @@ public sealed class BlogCategoryService(
             item => item.TenantId == tenantId && item.Slug == slug && item.Id != self,
             ContextOptions.ForCancellationToken(cancellationToken)))
         {
-            return Result<CategoryDto>.Invalid(new ValidationError(nameof(request.Slug), "Another category already uses this address."));
+            return Result<CategoryDto>.Invalid(new ValidationError(nameof(request.Slug), BlogKrafterText.Get(BlogKrafterStrings.Errors.CategoryAddressTaken)));
         }
 
         var context = ContextOptions.ForCancellationToken(cancellationToken);
@@ -114,7 +114,7 @@ public sealed class BlogCategoryService(
 
         if (existing is null)
         {
-            return Result<CategoryDto>.NotFound($"Category {self} was not found.");
+            return Result<CategoryDto>.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.CategoryMissing, self));
         }
 
         existing.Name = name;
@@ -142,7 +142,7 @@ public sealed class BlogCategoryService(
 
         if (!await categories.ExistsAsync(item => item.Id == id && item.TenantId == tenantId, context))
         {
-            return Result.NotFound($"Category {id} was not found.");
+            return Result.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.CategoryMissing, id));
         }
 
         // The foreign key sets the posts' category to null; the delete is set-based, so nothing is loaded.

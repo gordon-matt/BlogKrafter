@@ -1,11 +1,12 @@
 <div class="bk-content-editor">
     <div class="bk-content-editor-head">
-        <span class="bk-label">Content</span>
+@inject IStringLocalizer L
+        <span class="bk-label">@L[BlogKrafterStrings.Admin.Content]</span>
         @if (Capabilities.CanChooseFormat)
         {
-            <div class="nf-chip-row" role="group" aria-label="Editor">
-                <Chip Selected="@(Format == ContentFormat.Markdown)" OnClick="() => SwitchAsync(ContentFormat.Markdown)">Markdown</Chip>
-                <Chip Selected="@(Format == ContentFormat.Html)" OnClick="() => SwitchAsync(ContentFormat.Html)">Rich text</Chip>
+            <div class="nf-chip-row" role="group" aria-label="@L[BlogKrafterStrings.Admin.EditorGroup]">
+                <Chip Selected="@(Format == ContentFormat.Markdown)" OnClick="() => SwitchAsync(ContentFormat.Markdown)">@L[BlogKrafterStrings.Admin.Markdown]</Chip>
+                <Chip Selected="@(Format == ContentFormat.Html)" OnClick="() => SwitchAsync(ContentFormat.Html)">@L[BlogKrafterStrings.Admin.RichText]</Chip>
             </div>
         }
     </div>
@@ -17,12 +18,12 @@
             <span>
                 @if (Format == ContentFormat.Html)
                 {
-                    <text>This post was written with a rich text editor, which this site no longer has. Its HTML is shown below.</text>
+                    <text>@L[BlogKrafterStrings.Admin.WrittenHtml]</text>
                 }
                 else
                 {
-                    <text>This post was written in Markdown, which this site no longer offers.</text>
-                    <button type="button" class="nf-link-button" @onclick="() => SwitchAsync(ContentFormat.Html)">Convert to rich text</button>
+                    <text>@L[BlogKrafterStrings.Admin.WrittenMarkdown]</text>
+                    <button type="button" class="nf-link-button" @onclick="() => SwitchAsync(ContentFormat.Html)">@L[BlogKrafterStrings.Admin.ConvertRich]</button>
                 }
             </span>
         </div>
@@ -34,16 +35,16 @@
     }
     else if (Format == ContentFormat.Html)
     {
-        <textarea class="nf-textarea nf-textarea-code bk-markdown-input" aria-label="Content (HTML)"
+        <textarea class="nf-textarea nf-textarea-code bk-markdown-input" aria-label="@L[BlogKrafterStrings.Admin.ContentHtml]"
                   value="@Content" @onchange="HtmlChangedAsync" rows="22"></textarea>
     }
     else
     {
-        <MarkdownEditor @ref="markdown" @key="editorGeneration" Value="@Content" ValueChanged="ContentChanged" Rows="22" AriaLabel="Content (Markdown)">
+        <MarkdownEditor @ref="markdown" @key="editorGeneration" Value="@Content" ValueChanged="ContentChanged" Rows="22" AriaLabel="@L[BlogKrafterStrings.Admin.ContentMarkdown]">
             <ToolbarExtra>
                 @if (Capabilities.HasFileManager)
                 {
-                    <button type="button" class="nf-icon-button" title="Insert image" aria-label="Insert image" @onclick="PickImageAsync"><Icon Name="image" Size="16" /></button>
+                    <button type="button" class="nf-icon-button" title="@L[BlogKrafterStrings.Admin.InsertImage]" aria-label="@L[BlogKrafterStrings.Admin.InsertImage]" @onclick="PickImageAsync"><Icon Name="image" Size="16" /></button>
                 }
             </ToolbarExtra>
             <Preview Context="source">

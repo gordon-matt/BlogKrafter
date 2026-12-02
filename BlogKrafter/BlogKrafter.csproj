@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<Description>A drop-in Blazor blog for ASP.NET Core sites: public pages, feeds and an editor with Markdown or a rich text editor.</Description>
-		<PackageTags>blog;blogging;blazor;razor-class-library;aspnetcore;markdown;rss;atom;sitemap;seo;cms;netforge</PackageTags>
+		<PackageTags>blog;blogging;blazor;razor-class-library;aspnetcore;markdown;rss;atom;sitemap;seo;cms;netforge;localization</PackageTags>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -11,6 +11,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Heroicsoft.NetForge.Components" />
+		<PackageReference Include="Localize.Components" />
 		<PackageReference Include="Pickstack" />
 	</ItemGroup>
 

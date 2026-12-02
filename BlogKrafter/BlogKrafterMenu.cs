@@ -1,10 +1,15 @@
 using Heroicsoft.NetForge.Components.Navigation;
+using Localize;
 
 namespace BlogKrafter;
 
 /// <summary>Puts the blog editor on the host menu. The host places it with <c>AddBlogKrafter()</c>.</summary>
 public sealed class BlogKrafterMenuContributor(BlogUrls urls, IOptions<BlogKrafterOptions> options) : INetForgeMenuContributor
 {
+    // The catalog builds this menu the first time each UI culture asks for it.
+    // The localizer reads that culture, and it is not the scoped IStringLocalizer a host registers.
+    private readonly IStringLocalizer text = new LanguagePackLocalizer([]);
+
     /// <summary>The contributor name. The value is <c>BlogKrafter</c>.</summary>
     public string Name => "BlogKrafter";
 
@@ -18,25 +23,25 @@ public sealed class BlogKrafterMenuContributor(BlogUrls urls, IOptions<BlogKraft
     /// <param name="configure">Adjusts the Blog item after the defaults are set. <see langword="null"/> keeps them.</param>
     public void Contribute(INetForgeMenuGroupBuilder group, Action<NetForgeMenuItemOptions>? configure) => group.AddCustom(item =>
     {
-        item.Title = "Blog";
+        item.Title = text[BlogKrafterStrings.Nav.Blog];
         item.Icon = "book";
         item.Url = urls.Admin();
         item.Roles = options.Value.ManagerRoles.Count == 0 ? null : string.Join(',', options.Value.ManagerRoles);
         item.AddChild(child =>
         {
-            child.Title = "Posts";
+            child.Title = text[BlogKrafterStrings.Common.Posts];
             child.Icon = "edit";
             child.Url = urls.Admin();
         });
         item.AddChild(child =>
         {
-            child.Title = "Categories";
+            child.Title = text[BlogKrafterStrings.Common.Categories];
             child.Icon = "bookmark";
             child.Url = urls.AdminCategories();
         });
         item.AddChild(child =>
         {
-            child.Title = "Tags";
+            child.Title = text[BlogKrafterStrings.Common.Tags];
             child.Icon = "link";
             child.Url = urls.AdminTags();
         });

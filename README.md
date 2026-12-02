@@ -45,6 +45,7 @@ var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseBlogKrafter();
 app.MapBlogKrafter();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
@@ -59,7 +60,7 @@ Add the same assembly to the router so the blog's pages are found:
 </Router>
 ```
 
-The blog is now at `/blog` and the editor at `/admin/blog`. `MapBlogKrafter` serves the feeds at `/blog/feeds/rss.xml`, `/blog/feeds/atom.xml` and `/blog/feeds/sitemap.xml`.
+The blog is now at `/blog` and the editor at `/admin/blog`. `UseBlogKrafter` selects the visitor's language, and `MapBlogKrafter` serves the feeds at `/blog/feeds/rss.xml`, `/blog/feeds/atom.xml` and `/blog/feeds/sitemap.xml`. The blog ships language packs for its pages and editor. A host that calls `AddLocalize()` can override any `BlogKrafter/` key; a missing key still falls back to the pack. A NetForge shell shows the language menu in the toolbar.
 
 The storage providers are `AddBlogKrafterSqlServer`, `AddBlogKrafterNpgsql`, `AddBlogKrafterMySql` and `AddBlogKrafterSqlite`. The SQLite connection string is optional. Without one, the database goes in the user's local application data folder. Migrations run at startup unless `AutoMigrate` is off.
 

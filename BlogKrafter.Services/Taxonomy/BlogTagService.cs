@@ -68,12 +68,12 @@ public sealed class BlogTagService(
         string slug = Slugs.Generate(trimmed);
         if (slug.Length == 0)
         {
-            return Result<TagDto>.Invalid(new ValidationError(nameof(name), "Use letters or numbers in the tag."));
+            return Result<TagDto>.Invalid(new ValidationError(nameof(name), BlogKrafterText.Get(BlogKrafterStrings.Errors.TagLetters)));
         }
 
         if (trimmed.Length > Constants.MaxLengths.TagName)
         {
-            return Result<TagDto>.Invalid(new ValidationError(nameof(name), $"Tags can be at most {Constants.MaxLengths.TagName} characters."));
+            return Result<TagDto>.Invalid(new ValidationError(nameof(name), BlogKrafterText.Get(BlogKrafterStrings.Errors.TagTooLong, Constants.MaxLengths.TagName)));
         }
 
         string tenantId = tenants.GetTenantId();
@@ -87,7 +87,7 @@ public sealed class BlogTagService(
 
         if (tag is null)
         {
-            return Result<TagDto>.NotFound($"Tag {id} was not found.");
+            return Result<TagDto>.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.TagMissing, id));
         }
 
         var target = await tags.FindOneAsync(new SearchOptions<BlogTag>
@@ -148,7 +148,7 @@ public sealed class BlogTagService(
 
         if (deleted == 0)
         {
-            return Result.NotFound($"Tag {id} was not found.");
+            return Result.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.TagMissing, id));
         }
 
         logger.LogInformation("User {UserId} deleted blog tag {TagId}", userId, id);

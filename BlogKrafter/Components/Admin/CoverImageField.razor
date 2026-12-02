@@ -5,13 +5,14 @@
     </figure>
 }
 
-<Field Label="Image address" For="bk-cover-url">
+@inject IStringLocalizer L
+<Field Label="@L[BlogKrafterStrings.Admin.ImageUrl]" For="bk-cover-url">
     <div class="bk-input-row">
         <input id="bk-cover-url" class="nf-input @(UrlError is null ? null : "invalid")" value="@Url" @onchange="UrlEditedAsync"
                placeholder="/media/cover.jpg or https://…" />
         @if (Capabilities.HasFileManager)
         {
-            <button type="button" class="nf-button" @onclick="BrowseAsync">Browse</button>
+            <button type="button" class="nf-button" @onclick="BrowseAsync">@L[BlogKrafterStrings.Admin.Browse]</button>
         }
     </div>
     <FieldError Message="@(UrlError ?? pickError)" />
@@ -19,10 +20,10 @@
 
 @if (!string.IsNullOrWhiteSpace(Url))
 {
-    <Field Label="Description for screen readers" For="bk-cover-alt">
+    <Field Label="@L[BlogKrafterStrings.Admin.Alt]" For="bk-cover-alt">
         <input id="bk-cover-alt" class="nf-input @(AltError is null ? null : "invalid")" value="@Alt" @onchange="AltEditedAsync"
-               maxlength="256" placeholder="What the image shows" />
+               maxlength="256" placeholder="@L[BlogKrafterStrings.Admin.AltPlaceholder]" />
         <FieldError Message="@AltError" />
     </Field>
-    <button type="button" class="nf-link-button" @onclick="RemoveAsync"><Icon Name="x" Size="14" /> Remove image</button>
+    <button type="button" class="nf-link-button" @onclick="RemoveAsync"><Icon Name="x" Size="14" /> @L[BlogKrafterStrings.Admin.RemoveImage]</button>
 }

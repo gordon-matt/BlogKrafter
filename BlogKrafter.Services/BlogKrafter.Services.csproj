@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<Description>Services, content rendering and feeds for the BlogKrafter blog engine.</Description>
-		<PackageTags>blog;blogging;markdown;rss;atom;sitemap;html-sanitizer;services;aspnetcore</PackageTags>
+		<PackageTags>blog;blogging;markdown;rss;atom;sitemap;html-sanitizer;services;aspnetcore;localization</PackageTags>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -11,6 +11,7 @@
 		<PackageReference Include="Heroicsoft.NetForge.Results" />
 		<PackageReference Include="HtmlSanitizer" />
 		<PackageReference Include="LinqKit.Core" />
+		<PackageReference Include="Localize.Core" />
 		<PackageReference Include="Markdig" />
 		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
@@ -22,6 +23,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<InternalsVisibleTo Include="BlogKrafter" />
 		<InternalsVisibleTo Include="BlogKrafter.Tests" />
 	</ItemGroup>
 

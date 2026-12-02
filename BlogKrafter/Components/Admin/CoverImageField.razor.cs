@@ -51,7 +51,7 @@ public partial class CoverImageField : IDisposable
         }
         catch (JSException)
         {
-            pickError = "The file picker did not open. Check that the site registers a Pickstack file manager.";
+            pickError = L[BlogKrafterStrings.Admin.PickerFailed];
         }
     }
 

@@ -1,5 +1,4 @@
 using BlogKrafter.Content;
-using BlogKrafter.Infrastructure;
 using Heroicsoft.NetForge.Components.Dialogs;
 using Heroicsoft.NetForge.Components.Editors;
 using Heroicsoft.NetForge.Components.Toasts;
@@ -70,10 +69,10 @@ public partial class ContentEditor : IDisposable
         if (hasContent)
         {
             string message = target == ContentFormat.Html
-                ? "The Markdown is converted to formatted text. Switching back later keeps the formatting as HTML."
-                : "The formatted text is kept as HTML inside the Markdown. It displays the same, and you can replace it with Markdown as you edit.";
+                ? L[BlogKrafterStrings.Admin.ChangeToHtml]
+                : L[BlogKrafterStrings.Admin.ChangeToMarkdown];
 
-            if (!await Dialogs.ConfirmAsync("Change editor", message, "Change editor"))
+            if (!await Dialogs.ConfirmAsync(L[BlogKrafterStrings.Admin.ChangeEditor], message, L[BlogKrafterStrings.Admin.ChangeEditor]))
             {
                 return;
             }
@@ -91,7 +90,7 @@ public partial class ContentEditor : IDisposable
 
         if (hasContent)
         {
-            Toasts.Info(target == ContentFormat.Html ? "Converted to rich text." : "Switched to Markdown.");
+            Toasts.Info(target == ContentFormat.Html ? L[BlogKrafterStrings.Admin.ConvertedHtml] : L[BlogKrafterStrings.Admin.SwitchedMarkdown]);
         }
     }
 
@@ -108,7 +107,7 @@ public partial class ContentEditor : IDisposable
         }
         catch (JSException)
         {
-            pickError = "The file picker did not open. Check that the site registers a Pickstack file manager.";
+            pickError = L[BlogKrafterStrings.Admin.PickerFailed];
         }
     }
 

@@ -39,11 +39,11 @@ public partial class TagsScreen
     private async Task RenameAsync(TagDto tag)
     {
         string? name = await Dialogs.PromptAsync(
-            "Rename tag",
-            "Name",
+            L[BlogKrafterStrings.Admin.RenameTag],
+            L[BlogKrafterStrings.Common.Name],
             tag.Name,
-            "Rename",
-            description: "Using the name of another tag merges the two.",
+            L[BlogKrafterStrings.Common.Rename],
+            description: L[BlogKrafterStrings.Admin.RenameHint],
             maxLength: 64);
 
         if (string.IsNullOrWhiteSpace(name) || string.Equals(name.Trim(), tag.Name, StringComparison.Ordinal))
@@ -59,8 +59,8 @@ public partial class TagsScreen
         }
 
         Toasts.Success(renamed.Value.Id == tag.Id
-            ? $"Renamed to “{renamed.Value.Name}”."
-            : $"Merged “{tag.Name}” into “{renamed.Value.Name}”.");
+            ? L[BlogKrafterStrings.Admin.RenamedTo, renamed.Value.Name]
+            : L[BlogKrafterStrings.Admin.MergedInto, tag.Name, renamed.Value.Name]);
         await LoadAsync();
     }
 
@@ -68,12 +68,12 @@ public partial class TagsScreen
     {
         string posts = tag.PostCount switch
         {
-            0 => "No posts use it.",
-            1 => "It will be removed from one post.",
-            _ => $"It will be removed from {tag.PostCount} posts.",
+            0 => L[BlogKrafterStrings.Admin.TagUnused],
+            1 => L[BlogKrafterStrings.Admin.TagOnePost],
+            _ => L[BlogKrafterStrings.Admin.TagManyPosts, tag.PostCount],
         };
 
-        if (!await Dialogs.ConfirmAsync("Delete tag", $"Delete “{tag.Name}”? {posts}", "Delete", isDestructive: true))
+        if (!await Dialogs.ConfirmAsync(L[BlogKrafterStrings.Admin.DeleteTagTitle], L[BlogKrafterStrings.Admin.DeleteNamedConfirm, tag.Name, posts], L[BlogKrafterStrings.Common.Delete], isDestructive: true))
         {
             return;
         }
@@ -85,7 +85,7 @@ public partial class TagsScreen
             return;
         }
 
-        Toasts.Success($"Deleted “{tag.Name}”.");
+        Toasts.Success(L[BlogKrafterStrings.Admin.DeletedNamed, tag.Name]);
         await LoadAsync();
     }
 }

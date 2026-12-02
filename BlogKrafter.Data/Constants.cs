@@ -56,11 +56,13 @@ public static class Constants
 
         /// <summary>The longest search description. The value is 320.</summary>
         public const int MetaDescription = 320;
+
         /// <summary>The longest slug. The value is 200.</summary>
         public const int Slug = 200;
 
         /// <summary>The longest summary or excerpt. The value is 1000.</summary>
         public const int Summary = 1000;
+
         /// <summary>The longest tag name. The value is 64.</summary>
         public const int TagName = 64;
 
@@ -72,6 +74,7 @@ public static class Constants
 
         /// <summary>The longest cover or canonical address. The value is 1024.</summary>
         public const int Url = 1024;
+
         /// <summary>The longest author id. The value is 128.</summary>
         public const int UserId = 128;
     }

@@ -1,4 +1,5 @@
 @rendermode BlogRenderModes.Editor
+@inject IStringLocalizer L
 
 <div class="bk-admin">
     <AdminNav Current="@CurrentSection" />
@@ -18,7 +19,7 @@
             <TagsScreen />
             break;
         default:
-            <EmptyState Icon="signpost" Title="There is no such page" Description="Choose posts, categories or tags above." />
+            <EmptyState Icon="signpost" Title="@L[BlogKrafterStrings.Admin.NoPage]" Description="@L[BlogKrafterStrings.Admin.NoPageBody]" />
             break;
     }
 </div>

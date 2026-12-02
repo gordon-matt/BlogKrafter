@@ -4,6 +4,24 @@ using Microsoft.AspNetCore.Routing;
 
 namespace BlogKrafter;
 
+/// <summary>Selects the request culture and maps the blog feeds.</summary>
+public static class BlogKrafterApplicationBuilderExtensions
+{
+    extension(IApplicationBuilder app)
+    {
+        /// <summary>
+        /// Selects the request culture from the Localize cookie, then from the browser's Accept-Language header.
+        /// Call it once, before the endpoints run. A second call is ignored.
+        /// </summary>
+        /// <returns>The same application builder.</returns>
+        public IApplicationBuilder UseBlogKrafter()
+        {
+            app.UseLocalize();
+            return app;
+        }
+    }
+}
+
 /// <summary>Maps the blog's RSS, Atom, and sitemap endpoints.</summary>
 public static class EndpointRouteBuilderExtensions
 {
@@ -21,6 +39,8 @@ public static class EndpointRouteBuilderExtensions
         {
             var options = endpoints.ServiceProvider.GetRequiredService<IOptions<BlogKrafterOptions>>().Value;
             string basePath = string.IsNullOrEmpty(options.BasePath) ? "/" : options.BasePath;
+
+            endpoints.MapLocalizeCulture();
 
             var group = endpoints.MapGroup(basePath + "/feeds").WithTags("BlogKrafter");
 
@@ -49,5 +69,5 @@ public static class EndpointRouteBuilderExtensions
     private static Microsoft.AspNetCore.Http.IResult Xml<T>(Result<T> result, Func<T, string> write, string contentType) =>
         result.IsSuccess
             ? Results.Text(write(result.Value), contentType + "; charset=utf-8")
-            : Results.Problem(statusCode: StatusCodes.Status500InternalServerError, title: "The feed could not be built.");
+            : Results.Problem(statusCode: StatusCodes.Status500InternalServerError, title: BlogKrafterText.Get(BlogKrafterStrings.Errors.FeedFailed));
 }

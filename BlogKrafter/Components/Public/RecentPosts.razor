@@ -1,17 +1,18 @@
+@inject IStringLocalizer L
 <BlogStyles />
 <section class="bk-recent">
     @if (!string.IsNullOrWhiteSpace(Title))
     {
-        <h2 class="bk-recent-title">@Title</h2>
+        <h2 class="bk-recent-title">@(Title == "Latest posts" ? L[BlogKrafterStrings.Public.LatestPosts] : Title)</h2>
     }
 
     @if (posts is null)
     {
-        <p class="nf-muted">Loading posts…</p>
+        <p class="nf-muted">@L[BlogKrafterStrings.Public.LoadingPosts]</p>
     }
     else if (posts.Count == 0)
     {
-        <p class="nf-muted">No posts yet.</p>
+        <p class="nf-muted">@L[BlogKrafterStrings.Public.NoPostsYet]</p>
     }
     else if (Compact)
     {
@@ -41,6 +42,6 @@
 
     @if (ShowMoreLink && posts is { Count: > 0 })
     {
-        <p class="bk-recent-more"><a href="@MoreHref">More posts <Icon Name="chevron-right" Size="14" /></a></p>
+        <p class="bk-recent-more"><a href="@MoreHref">@L[BlogKrafterStrings.Public.MorePosts] <Icon Name="chevron-right" Size="14" /></a></p>
     }
 </section>

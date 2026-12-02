@@ -1,22 +1,23 @@
-<PageTitle>Archive · @Options.Value.Title</PageTitle>
+@inject IStringLocalizer L
+<PageTitle>@L[BlogKrafterStrings.Public.Archive] · @Options.Value.Title</PageTitle>
 
 <div class="bk-archive">
     <header class="bk-list-header">
         <p class="bk-eyebrow"><a href="@Urls.Index()">@Options.Value.Title</a></p>
-        <h1 class="bk-list-title">Archive</h1>
+        <h1 class="bk-list-title">@L[BlogKrafterStrings.Public.Archive]</h1>
     </header>
 
     @if (years is null && loadError is null)
     {
-        <p class="nf-muted">Loading the archive…</p>
+        <p class="nf-muted">@L[BlogKrafterStrings.Public.LoadingArchive]</p>
     }
     else if (loadError is not null)
     {
-        <EmptyState Icon="alert" Title="The archive could not be loaded" Description="@loadError" />
+        <EmptyState Icon="alert" Title="@L[BlogKrafterStrings.Public.ArchiveFailed]" Description="@loadError" />
     }
     else if (years!.Count == 0)
     {
-        <EmptyState Icon="archive" Title="Nothing here yet" Description="Published posts are listed here by year." />
+        <EmptyState Icon="archive" Title="@L[BlogKrafterStrings.Public.ArchiveEmpty]" Description="@L[BlogKrafterStrings.Public.ArchiveEmptyBody]" />
     }
     else
     {

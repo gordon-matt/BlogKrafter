@@ -1,12 +1,13 @@
+@inject IStringLocalizer L
 @if (post is null)
 {
     @if (loadError is not null)
     {
-        <EmptyState Icon="alert" Title="This post could not be loaded" Description="@loadError" />
+        <EmptyState Icon="alert" Title="@L[BlogKrafterStrings.Public.PostFailed]" Description="@loadError" />
     }
     else if (!notFound)
     {
-        <p class="nf-muted">Loading the post…</p>
+        <p class="nf-muted">@L[BlogKrafterStrings.Public.LoadingPost]</p>
     }
 }
 else
@@ -56,8 +57,8 @@ else
                 <div class="bk-preview-notice" role="status">
                     <Icon Name="info" Size="18" />
                     <div>
-                        <strong>Preview: @(post.State == PostState.Draft ? "this draft is not published" : "this post is scheduled and not live yet")</strong>
-                        <p>Only editors can see this page. Readers will see the post once it is published.</p>
+                        <strong>@L[BlogKrafterStrings.Public.PreviewLabel, post.State == PostState.Draft ? L[BlogKrafterStrings.Public.PreviewDraft] : L[BlogKrafterStrings.Public.PreviewScheduled]]</strong>
+                        <p>@L[BlogKrafterStrings.Public.PreviewNotice]</p>
                     </div>
                 </div>
             }
@@ -90,18 +91,18 @@ else
 
             @if (post.Previous is not null || post.Next is not null)
             {
-                <nav class="bk-adjacent" aria-label="More posts">
+                <nav class="bk-adjacent" aria-label="@L[BlogKrafterStrings.Public.MorePostsNav]">
                     @if (post.Previous is { } previous)
                     {
                         <a class="bk-adjacent-link" href="@Urls.Post(previous.Slug)" rel="prev">
-                            <span class="nf-muted">Previous</span>
+                            <span class="nf-muted">@L[BlogKrafterStrings.Public.Previous]</span>
                             <span>@previous.Title</span>
                         </a>
                     }
                     @if (post.Next is { } next)
                     {
                         <a class="bk-adjacent-link is-next" href="@Urls.Post(next.Slug)" rel="next">
-                            <span class="nf-muted">Next</span>
+                            <span class="nf-muted">@L[BlogKrafterStrings.Public.Next]</span>
                             <span>@next.Title</span>
                         </a>
                     }
@@ -111,13 +112,13 @@ else
             @if (post.Related.Count > 0)
             {
                 <section class="bk-related" aria-labelledby="bk-related-heading">
-                    <h2 id="bk-related-heading">Related posts</h2>
+                    <h2 id="bk-related-heading">@L[BlogKrafterStrings.Public.Related]</h2>
                     <div class="bk-related-grid">
                         @foreach (var related in post.Related)
                         {
                             <a class="bk-related-card" href="@Urls.Post(related.Slug)">
                                 <span class="bk-related-title">@related.Title</span>
-                                <span class="nf-muted nf-small">@related.ReadingTimeMinutes min read</span>
+                                <span class="nf-muted nf-small">@L[BlogKrafterStrings.Public.MinRead, related.ReadingTimeMinutes]</span>
                             </a>
                         }
                     </div>
@@ -126,7 +127,7 @@ else
 
             @if (post.CommentsEnabled && post.State == PostState.Published && Options.Value.CommentsComponent is { } comments)
             {
-                <section class="bk-comments" aria-label="Comments">
+                <section class="bk-comments" aria-label="@L[BlogKrafterStrings.Public.Comments]">
                     <DynamicComponent Type="@comments" Parameters="@CommentParameters" />
                 </section>
             }
@@ -135,7 +136,7 @@ else
         @if (post.TableOfContents.Count > 0)
         {
             <nav class="bk-toc" aria-labelledby="bk-toc-heading">
-                <h2 id="bk-toc-heading">On this page</h2>
+                <h2 id="bk-toc-heading">@L[BlogKrafterStrings.Public.OnThisPage]</h2>
                 <ol>
                     @foreach (var entry in post.TableOfContents)
                     {

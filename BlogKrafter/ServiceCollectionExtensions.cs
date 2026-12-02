@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
         /// policy. Pair with a storage provider (<c>AddBlogKrafterSqlite</c>, <c>AddBlogKrafterSqlServer</c>,
         /// <c>AddBlogKrafterNpgsql</c> or <c>AddBlogKrafterMySql</c>) and <c>app.MapBlogKrafter()</c>.
         /// For a rich text editor and file picker, also register them with Pickstack.
+        /// <c>AddLocalizeLanguageSwitch</c> adds the language menu. Call <c>UseBlogKrafter</c> and <c>MapBlogKrafter</c> so that menu can change the culture.
         /// A policy the host already registered under that name is left as it is. With no manager roles, any signed-in user passes it.
         /// A tenant provider, file root, or user context the host already registered is left in place, so register those first.
         /// </summary>
@@ -31,6 +32,7 @@ public static class ServiceCollectionExtensions
 
             // The host's own ForgeUiOptions win; this only fills them in when the host has none.
             services.AddNetForgeComponents();
+            services.AddLocalizeLanguageSwitch();
             services.AddNetForgeMenuContributor<BlogKrafterMenuContributor>();
 
             // The NetForge shell's top bar needs to know the sign-in mode. A host without NetForge

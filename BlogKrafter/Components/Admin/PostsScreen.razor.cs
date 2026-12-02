@@ -9,12 +9,12 @@ namespace BlogKrafter.Components.Admin;
 /// <summary>The editor's post list. It filters, searches, and deletes posts.</summary>
 public partial class PostsScreen : IDisposable
 {
-    private static readonly IReadOnlyList<(PostFilter Filter, string Label)> Filters =
+    private IReadOnlyList<(PostFilter Filter, string Label)> Filters =>
     [
-        (PostFilter.All, "All"),
-        (PostFilter.Drafts, "Drafts"),
-        (PostFilter.Scheduled, "Scheduled"),
-        (PostFilter.Published, "Published"),
+        (PostFilter.All, L[BlogKrafterStrings.Common.All]),
+        (PostFilter.Drafts, L[BlogKrafterStrings.Common.Drafts]),
+        (PostFilter.Scheduled, L[BlogKrafterStrings.Common.Scheduled]),
+        (PostFilter.Published, L[BlogKrafterStrings.Common.Published]),
     ];
 
     private static readonly IReadOnlyList<int> PageSizes = [20, 50, 100];
@@ -45,6 +45,9 @@ public partial class PostsScreen : IDisposable
 
     [Inject]
     private ToastService Toasts { get; set; } = default!;
+
+    [Inject]
+    private IStringLocalizer L { get; set; } = default!;
 
     /// <inheritdoc/>
     protected override Task OnInitializedAsync() => LoadAsync();
@@ -118,9 +121,9 @@ public partial class PostsScreen : IDisposable
     private async Task DeleteAsync(AdminPostRow row)
     {
         bool confirmed = await Dialogs.ConfirmAsync(
-            "Delete post",
-            $"Delete “{row.Title}”? Its address will stop working.",
-            "Delete",
+            L[BlogKrafterStrings.Admin.DeletePostTitle],
+            L[BlogKrafterStrings.Admin.DeletePostConfirm, row.Title],
+            L[BlogKrafterStrings.Common.Delete],
             isDestructive: true);
 
         if (!confirmed)
@@ -135,7 +138,7 @@ public partial class PostsScreen : IDisposable
             return;
         }
 
-        Toasts.Success($"Deleted “{row.Title}”.");
+        Toasts.Success(L[BlogKrafterStrings.Admin.DeletedNamed, row.Title]);
         await LoadAsync();
     }
 

@@ -15,12 +15,15 @@ public static class BlogKrafterServiceCollectionExtensions
         /// from one of the <c>BlogKrafter.Data.*</c> packages. Most hosts call <c>AddBlogKrafter</c>
         /// from the <c>BlogKrafter</c> package instead, which calls this.
         /// A tenant provider, sanitizer, renderer, or feed writer the host already registered is left in place.
+        /// <c>AddLocalize(isLibrary: true)</c> supplies the packs when the host has no localizer.
+        /// A host <c>AddLocalize()</c> replaces that localizer, and a missing key still falls back to the pack.
         /// Paths are normalized, a blank site address is cleared, and an unknown time zone fails when the host starts.
         /// </summary>
         /// <param name="configure">Adjusts the options. <see langword="null"/> keeps the defaults.</param>
         /// <returns>The same service collection.</returns>
         public IServiceCollection AddBlogKrafterServices(Action<BlogKrafterOptions>? configure = null)
         {
+            services.AddLocalize(isLibrary: true);
             services.AddOptions<BlogKrafterOptions>()
                 .Configure(options => configure?.Invoke(options))
                 .PostConfigure(options =>

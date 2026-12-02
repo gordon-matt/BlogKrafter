@@ -79,7 +79,9 @@ public partial class CategoriesScreen
                 return;
             }
 
-            Toasts.Success(form.Id is null ? $"Added “{result.Value.Name}”." : $"Saved “{result.Value.Name}”.");
+            Toasts.Success(form.Id is null
+                ? L[BlogKrafterStrings.Admin.AddedNamed, result.Value.Name]
+                : L[BlogKrafterStrings.Admin.SavedNamed, result.Value.Name]);
             editing = false;
             await LoadAsync();
         }
@@ -93,12 +95,12 @@ public partial class CategoriesScreen
     {
         string posts = category.PostCount switch
         {
-            0 => "No posts use it.",
-            1 => "Its one post will have no category.",
-            _ => $"Its {category.PostCount} posts will have no category.",
+            0 => L[BlogKrafterStrings.Admin.DeleteCategoryNone],
+            1 => L[BlogKrafterStrings.Admin.DeleteCategoryOne],
+            _ => L[BlogKrafterStrings.Admin.DeleteCategoryMany, category.PostCount],
         };
 
-        if (!await Dialogs.ConfirmAsync("Delete category", $"Delete “{category.Name}”? {posts}", "Delete", isDestructive: true))
+        if (!await Dialogs.ConfirmAsync(L[BlogKrafterStrings.Admin.DeleteCategoryTitle], L[BlogKrafterStrings.Admin.DeleteNamedConfirm, category.Name, posts], L[BlogKrafterStrings.Common.Delete], isDestructive: true))
         {
             return;
         }
@@ -110,7 +112,7 @@ public partial class CategoriesScreen
             return;
         }
 
-        Toasts.Success($"Deleted “{category.Name}”.");
+        Toasts.Success(L[BlogKrafterStrings.Admin.DeletedNamed, category.Name]);
         await LoadAsync();
     }
 

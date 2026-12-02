@@ -1,16 +1,17 @@
-<nav class="bk-admin-nav" aria-label="Blog editor">
+@inject IStringLocalizer L
+<nav class="bk-admin-nav" aria-label="@L[BlogKrafterStrings.Nav.BlogEditor]">
     <div class="bk-admin-nav-links">
         <a class="@ButtonClass(AdminSection.Posts)" href="@Urls.Admin()" aria-current="@AriaCurrent(AdminSection.Posts)">
-            <Icon Name="journal-text" Size="16" /> Posts
+            <Icon Name="journal-text" Size="16" /> @L[BlogKrafterStrings.Common.Posts]
         </a>
         <a class="@ButtonClass(AdminSection.Categories)" href="@Urls.AdminCategories()" aria-current="@AriaCurrent(AdminSection.Categories)">
-            <Icon Name="archive" Size="16" /> Categories
+            <Icon Name="archive" Size="16" /> @L[BlogKrafterStrings.Common.Categories]
         </a>
         <a class="@ButtonClass(AdminSection.Tags)" href="@Urls.AdminTags()" aria-current="@AriaCurrent(AdminSection.Tags)">
-            <Icon Name="tag" Size="16" /> Tags
+            <Icon Name="tag" Size="16" /> @L[BlogKrafterStrings.Common.Tags]
         </a>
     </div>
     <a class="nf-link-button" href="@Urls.Index()" target="_blank" rel="noopener noreferrer">
-        View blog <Icon Name="external" Size="14" />
+        @L[BlogKrafterStrings.Nav.ViewBlog] <Icon Name="external" Size="14" />
     </a>
 </nav>

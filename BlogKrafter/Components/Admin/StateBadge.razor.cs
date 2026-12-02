@@ -7,11 +7,14 @@ public partial class StateBadge
     [Parameter]
     public PostState State { get; set; }
 
+    [Inject]
+    private IStringLocalizer L { get; set; } = default!;
+
     private string Label => State switch
     {
-        PostState.Published => "Published",
-        PostState.Scheduled => "Scheduled",
-        _ => "Draft",
+        PostState.Published => L[BlogKrafterStrings.Common.Published],
+        PostState.Scheduled => L[BlogKrafterStrings.Common.Scheduled],
+        _ => L[BlogKrafterStrings.Common.Draft],
     };
 
     private string CssClass => State switch

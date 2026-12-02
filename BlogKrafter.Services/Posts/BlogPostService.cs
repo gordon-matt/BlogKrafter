@@ -99,7 +99,7 @@ public sealed class BlogPostService(
         string tenantId = tenants.GetTenantId();
         if (tenantId.Length > Constants.MaxLengths.TenantId)
         {
-            return Result<PostEditDto>.Error($"The tenant id is longer than {Constants.MaxLengths.TenantId} characters.");
+            return Result<PostEditDto>.Error(BlogKrafterText.Get(BlogKrafterStrings.Errors.TooLong, "Tenant", Constants.MaxLengths.TenantId));
         }
 
         var validated = Validate(request);
@@ -115,7 +115,7 @@ public sealed class BlogPostService(
                 item => item.Id == categoryId && item.TenantId == tenantId,
                 ContextOptions.ForCancellationToken(cancellationToken)))
         {
-            return Result<PostEditDto>.Invalid(new ValidationError(nameof(request.CategoryId), "That category no longer exists."));
+            return Result<PostEditDto>.Invalid(new ValidationError(nameof(request.CategoryId), BlogKrafterText.Get(BlogKrafterStrings.Errors.CategoryGone)));
         }
 
         BlogPost? existing = null;
@@ -129,7 +129,7 @@ public sealed class BlogPostService(
 
             if (existing is null)
             {
-                return Result<PostEditDto>.NotFound($"Post {postId} was not found.");
+                return Result<PostEditDto>.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.PostMissing, postId));
             }
         }
 
@@ -212,7 +212,7 @@ public sealed class BlogPostService(
 
         if (deleted == 0)
         {
-            return Result.NotFound($"Post {id} was not found.");
+            return Result.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.PostMissing, id));
         }
 
         logger.LogInformation("User {UserId} deleted blog post {PostId}", userId, id);
@@ -233,7 +233,7 @@ public sealed class BlogPostService(
         if (requested is not null)
         {
             return await IsTakenAsync(tenantId, requested, postId, cancellationToken)
-                ? Result<string>.Invalid(new ValidationError(nameof(SavePostRequest.Slug), "Another post already uses this address."))
+                ? Result<string>.Invalid(new ValidationError(nameof(SavePostRequest.Slug), BlogKrafterText.Get(BlogKrafterStrings.Errors.PostAddressTaken)))
                 : Result<string>.Success(requested);
         }
 
@@ -325,7 +325,7 @@ public sealed class BlogPostService(
     {
         if (request is null)
         {
-            return Result<ValidatedPost>.Invalid(new ValidationError(nameof(request), "A post is required."));
+            return Result<ValidatedPost>.Invalid(new ValidationError(nameof(request), BlogKrafterText.Get(BlogKrafterStrings.Errors.PostRequired)));
         }
 
         var errors = new List<ValidationError>();
@@ -333,11 +333,11 @@ public sealed class BlogPostService(
         string title = request.Title?.Trim() ?? string.Empty;
         if (title.Length == 0)
         {
-            errors.Add(new ValidationError(nameof(request.Title), "Give the post a title."));
+            errors.Add(new ValidationError(nameof(request.Title), BlogKrafterText.Get(BlogKrafterStrings.Errors.NeedTitle)));
         }
         else if (title.Length > Constants.MaxLengths.Title)
         {
-            errors.Add(new ValidationError(nameof(request.Title), $"Titles can be at most {Constants.MaxLengths.Title} characters."));
+            errors.Add(new ValidationError(nameof(request.Title), BlogKrafterText.Get(BlogKrafterStrings.Errors.TitleTooLong, Constants.MaxLengths.Title)));
         }
 
         string? slug = null;
@@ -346,40 +346,40 @@ public sealed class BlogPostService(
             slug = Slugs.Generate(request.Slug);
             if (slug.Length == 0)
             {
-                errors.Add(new ValidationError(nameof(request.Slug), "Use letters or numbers in the address."));
+                errors.Add(new ValidationError(nameof(request.Slug), BlogKrafterText.Get(BlogKrafterStrings.Errors.AddressLetters)));
             }
             else if (BlogUrls.ReservedSlugs.Contains(slug))
             {
-                errors.Add(new ValidationError(nameof(request.Slug), $"'{slug}' is used by the blog itself. Choose another address."));
+                errors.Add(new ValidationError(nameof(request.Slug), BlogKrafterText.Get(BlogKrafterStrings.Errors.AddressReserved, slug)));
             }
         }
 
         if (!Enum.IsDefined(request.ContentFormat))
         {
-            errors.Add(new ValidationError(nameof(request.ContentFormat), "Choose Markdown or rich text."));
+            errors.Add(new ValidationError(nameof(request.ContentFormat), BlogKrafterText.Get(BlogKrafterStrings.Errors.ChooseFormat)));
         }
 
         if (request.Status == PostStatus.Published && string.IsNullOrWhiteSpace(request.Content))
         {
-            errors.Add(new ValidationError(nameof(request.Content), "A published post needs some content."));
+            errors.Add(new ValidationError(nameof(request.Content), BlogKrafterText.Get(BlogKrafterStrings.Errors.NeedContent)));
         }
 
         string? summary = Blank(request.Summary);
-        AddLengthError(errors, nameof(request.Summary), summary, Constants.MaxLengths.Summary, "Summaries");
-        AddLengthError(errors, nameof(request.MetaTitle), Blank(request.MetaTitle), Constants.MaxLengths.Title, "Search titles");
-        AddLengthError(errors, nameof(request.MetaDescription), Blank(request.MetaDescription), Constants.MaxLengths.MetaDescription, "Search descriptions");
-        AddLengthError(errors, nameof(request.CoverImageAlt), Blank(request.CoverImageAlt), Constants.MaxLengths.ImageAlt, "Image descriptions");
+        AddLengthError(errors, nameof(request.Summary), summary, Constants.MaxLengths.Summary, BlogKrafterStrings.Errors.Summaries);
+        AddLengthError(errors, nameof(request.MetaTitle), Blank(request.MetaTitle), Constants.MaxLengths.Title, BlogKrafterStrings.Errors.SearchTitles);
+        AddLengthError(errors, nameof(request.MetaDescription), Blank(request.MetaDescription), Constants.MaxLengths.MetaDescription, BlogKrafterStrings.Errors.SearchDescriptions);
+        AddLengthError(errors, nameof(request.CoverImageAlt), Blank(request.CoverImageAlt), Constants.MaxLengths.ImageAlt, BlogKrafterStrings.Errors.ImageDescriptions);
 
         string? coverImageUrl = Blank(request.CoverImageUrl);
         if (coverImageUrl is not null && (coverImageUrl.Length > Constants.MaxLengths.Url || !IsSafeUrl(coverImageUrl, allowRelative: true)))
         {
-            errors.Add(new ValidationError(nameof(request.CoverImageUrl), "Use a site path such as /media/photo.jpg or an http(s) address."));
+            errors.Add(new ValidationError(nameof(request.CoverImageUrl), BlogKrafterText.Get(BlogKrafterStrings.Errors.CoverUrl)));
         }
 
         string? canonicalUrl = Blank(request.CanonicalUrl);
         if (canonicalUrl is not null && (canonicalUrl.Length > Constants.MaxLengths.Url || !IsSafeUrl(canonicalUrl, allowRelative: false)))
         {
-            errors.Add(new ValidationError(nameof(request.CanonicalUrl), "The canonical address must be a full http(s) URL."));
+            errors.Add(new ValidationError(nameof(request.CanonicalUrl), BlogKrafterText.Get(BlogKrafterStrings.Errors.CanonicalUrl)));
         }
 
         var tagList = new List<(string Name, string Slug)>();
@@ -394,7 +394,7 @@ public sealed class BlogPostService(
 
             if (name.Length > Constants.MaxLengths.TagName)
             {
-                errors.Add(new ValidationError(nameof(request.Tags), $"Tags can be at most {Constants.MaxLengths.TagName} characters."));
+                errors.Add(new ValidationError(nameof(request.Tags), BlogKrafterText.Get(BlogKrafterStrings.Errors.TagTooLong, Constants.MaxLengths.TagName)));
                 break;
             }
 
@@ -415,7 +415,7 @@ public sealed class BlogPostService(
     {
         if (value is not null && value.Length > max)
         {
-            errors.Add(new ValidationError(field, $"{label} can be at most {max} characters."));
+            errors.Add(new ValidationError(field, BlogKrafterText.Get(BlogKrafterStrings.Errors.TooLong, BlogKrafterText.Get(label), max)));
         }
     }
 

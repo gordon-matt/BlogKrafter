@@ -363,7 +363,7 @@ public sealed class BlogReader(
 
             if (foundTag is null)
             {
-                return Result<(Expression<Func<BlogPost, bool>>, TagDto?, CategoryDto?)>.NotFound($"There is no tag '{normalized}'.");
+                return Result<(Expression<Func<BlogPost, bool>>, TagDto?, CategoryDto?)>.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.NoTag, normalized));
             }
 
             int tagId = foundTag.Id;
@@ -383,7 +383,7 @@ public sealed class BlogReader(
 
             if (foundCategory is null)
             {
-                return Result<(Expression<Func<BlogPost, bool>>, TagDto?, CategoryDto?)>.NotFound($"There is no category '{normalized}'.");
+                return Result<(Expression<Func<BlogPost, bool>>, TagDto?, CategoryDto?)>.NotFound(BlogKrafterText.Get(BlogKrafterStrings.Errors.NoCategory, normalized));
             }
 
             int categoryId = foundCategory.Id;

@@ -66,10 +66,10 @@ public partial class PostEditor
 
     private string SaveLabel => (model.Status, IsScheduled, CurrentState) switch
     {
-        (PostStatus.Draft, _, _) => "Save draft",
-        (_, true, _) => "Schedule",
-        (_, _, PostState.Published) => "Update",
-        _ => "Publish",
+        (PostStatus.Draft, _, _) => L[BlogKrafterStrings.Admin.SaveDraft],
+        (_, true, _) => L[BlogKrafterStrings.Admin.Schedule],
+        (_, _, PostState.Published) => L[BlogKrafterStrings.Admin.Update],
+        _ => L[BlogKrafterStrings.Admin.Publish],
     };
 
     private bool IsScheduled => model.PublishedAt is DateTime at && at > Clock.GetUtcNow().UtcDateTime;
@@ -91,10 +91,10 @@ public partial class PostEditor
 
     private string PublishHint => (model.Status, model.PublishedAt) switch
     {
-        (PostStatus.Draft, _) => "Drafts are never shown to readers.",
-        (_, null) => "Goes live as soon as it is saved.",
-        _ when IsScheduled => $"Goes live {FormatLocal(model.PublishedAt!.Value)}.",
-        _ => $"Live since {FormatLocal(model.PublishedAt!.Value)}.",
+        (PostStatus.Draft, _) => L[BlogKrafterStrings.Admin.HintDraft],
+        (_, null) => L[BlogKrafterStrings.Admin.HintNow],
+        _ when IsScheduled => L[BlogKrafterStrings.Admin.HintScheduled, FormatLocal(model.PublishedAt!.Value)],
+        _ => L[BlogKrafterStrings.Admin.HintLive, FormatLocal(model.PublishedAt!.Value)],
     };
 
     /// <inheritdoc/>
@@ -113,7 +113,7 @@ public partial class PostEditor
         var found = await Posts.GetAsync(id);
         if (!found.IsSuccess)
         {
-            loadError = found.GetDisplayMessage("There is no post with that id. It may have been deleted.");
+            loadError = found.GetDisplayMessage(L[BlogKrafterStrings.Admin.MissingPost]);
             loading = false;
             return;
         }
@@ -190,9 +190,9 @@ public partial class PostEditor
             Load(result.Value);
             Toasts.Success(result.Value.State switch
             {
-                PostState.Published => $"Published “{result.Value.Title}”.",
-                PostState.Scheduled => $"Scheduled “{result.Value.Title}” for {FormatLocal(result.Value.PublishedAt!.Value)}.",
-                _ => "Draft saved.",
+                PostState.Published => L[BlogKrafterStrings.Admin.PublishedNamed, result.Value.Title],
+                PostState.Scheduled => L[BlogKrafterStrings.Admin.ScheduledNamed, result.Value.Title, FormatLocal(result.Value.PublishedAt!.Value)],
+                _ => L[BlogKrafterStrings.Admin.DraftSaved],
             });
 
             if (created)
@@ -214,9 +214,9 @@ public partial class PostEditor
         }
 
         bool confirmed = await Dialogs.ConfirmAsync(
-            "Delete post",
-            $"Delete “{saved?.Title ?? model.Title}”? Its address will stop working.",
-            "Delete",
+            L[BlogKrafterStrings.Admin.DeletePostTitle],
+            L[BlogKrafterStrings.Admin.DeletePostConfirm, saved?.Title ?? model.Title],
+            L[BlogKrafterStrings.Common.Delete],
             isDestructive: true);
 
         if (!confirmed)
@@ -231,7 +231,7 @@ public partial class PostEditor
             return;
         }
 
-        Toasts.Success("Post deleted.");
+        Toasts.Success(L[BlogKrafterStrings.Admin.PostDeleted]);
         Navigation.NavigateTo(Urls.Admin());
     }
 

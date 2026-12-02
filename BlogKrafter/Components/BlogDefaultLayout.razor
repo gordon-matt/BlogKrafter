@@ -1,12 +1,13 @@
 @inherits LayoutComponentBase
+@inject IStringLocalizer L
 
 <div class="bk-site">
     <header class="bk-site-header">
         <div class="bk-container bk-site-header-inner">
             <a class="bk-site-title" href="@Urls.Index()">@Options.Value.Title</a>
-            <nav class="bk-site-nav" aria-label="Blog">
-                <a href="@Urls.Archive()">Archive</a>
-                <a href="@Urls.Rss()" data-enhance-nav="false">RSS</a>
+            <nav class="bk-site-nav" aria-label="@L[BlogKrafterStrings.Nav.Blog]">
+                <a href="@Urls.Archive()">@L[BlogKrafterStrings.Public.Archive]</a>
+                <a href="@Urls.Rss()" data-enhance-nav="false">@L[BlogKrafterStrings.Public.Rss]</a>
                 <ThemeToggle />
             </nav>
         </div>

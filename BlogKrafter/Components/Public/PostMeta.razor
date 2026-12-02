@@ -1,3 +1,4 @@
+@inject IStringLocalizer L
 <p class="bk-meta">
     @if (LocalPublishedAt is DateTime published)
     {
@@ -9,7 +10,7 @@
     }
     @if (ReadingTimeMinutes > 0)
     {
-        <span>@ReadingTimeMinutes min read</span>
+        <span>@L[BlogKrafterStrings.Public.MinRead, ReadingTimeMinutes]</span>
     }
     @if (Category is not null)
     {
