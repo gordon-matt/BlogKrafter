@@ -1,4 +1,4 @@
-<ForgeHostPage Title="BlogKrafter demo" IconHref="img/Icon.png" AppStylesheet="@Assets["css/site.css"]">
+<ForgeHostPage Title="BlogKrafter demo" Language="@System.Globalization.CultureInfo.CurrentUICulture.Name" Dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" IconHref="img/Icon.png" AppStylesheet="@Assets["css/site.css"]">
     <ChildContent>
         <Routes @rendermode="InteractiveServer" />
     </ChildContent>
