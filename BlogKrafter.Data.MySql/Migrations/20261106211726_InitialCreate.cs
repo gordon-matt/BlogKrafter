@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using MySql.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
@@ -12,14 +12,14 @@ public partial class InitialCreate : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.AlterDatabase()
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "BlogKrafter_Categories",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 Name = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: false),
                 Slug = table.Column<string>(type: "varchar(200)", unicode: false, maxLength: 200, nullable: false),
@@ -27,27 +27,27 @@ public partial class InitialCreate : Migration
                 SortOrder = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_BlogKrafter_Categories", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "BlogKrafter_Tags",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 Name = table.Column<string>(type: "varchar(64)", maxLength: 64, nullable: false),
                 Slug = table.Column<string>(type: "varchar(200)", unicode: false, maxLength: 200, nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_BlogKrafter_Tags", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "BlogKrafter_Posts",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 Title = table.Column<string>(type: "varchar(256)", maxLength: 256, nullable: false),
                 Slug = table.Column<string>(type: "varchar(200)", unicode: false, maxLength: 200, nullable: false),
@@ -82,7 +82,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.SetNull);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "BlogKrafter_PostTags",
@@ -107,14 +107,14 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "BlogKrafter_SlugRedirects",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 Slug = table.Column<string>(type: "varchar(200)", unicode: false, maxLength: 200, nullable: false),
                 PostId = table.Column<int>(type: "int", nullable: false),
@@ -130,7 +130,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateIndex(
             name: "IX_BlogKrafter_Categories_TenantId_Slug",
